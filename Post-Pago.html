@@ -261,11 +261,19 @@
     .cta-btn:hover { color: var(--on-dark); border-color: var(--navy); }
     .cta-btn span { position: relative; z-index: 1; }
     .cta-btn.disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+
+    /* ===== MÓVIL: hora + numerología juntas, signo zodiacal debajo ===== */
+    @media (max-width: 600px) {
+      .fila-3 { flex-wrap: wrap; row-gap: 10px; column-gap: 8px; }
+      .cuadrado-hora, .cuadrado { flex-shrink: 1; }
+      .zodiaco-cuadrado { flex: 0 0 100%; width: 100%; }
+      .zodiaco-cuadrado.oculto { flex-basis: 0; width: 0; }
+    }
   </style>
 </head>
 <body>
 <div class="container">
-  <h1>¡Pago Confirmado!</h1>
+  <h1 id="tituloPago">¡Pago Confirmado!</h1>
 
   <div class="mancia-img-wrap">
     <div class="mancia-img-col" id="colImgPrincipal">
@@ -505,6 +513,12 @@
   const tarjeta   = localStorage.getItem('tarjeta')   || '';
   const precioFinal    = parseFloat(localStorage.getItem('precioFinal'))    || 0;
   const precioOriginal = parseFloat(localStorage.getItem('precioOriginal')) || 0;
+
+  // Solo PayPal confirma el pago al instante; transferencia queda pendiente
+  if (tipoPago !== 'PayPal') {
+    document.getElementById('tituloPago').textContent = 'Pago Pendiente...';
+    document.title = 'Pago Pendiente – Sergiomancias Gnostic';
+  }
 
   document.getElementById('sum-mancia').textContent   = mancia || '-';
   document.getElementById('sum-duration').textContent = minutos ? minutos + ' minutos' : '-';
